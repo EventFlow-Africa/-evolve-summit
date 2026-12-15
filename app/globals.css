@@ -68,3 +68,10 @@
 
 /* Branded application error boundary */
 .error-page{min-height:100svh;background:#1b1c18;color:#f1eee6;padding:34px 8%;display:flex;flex-direction:column;justify-content:space-between}.error-top,.error-bottom{display:flex;align-items:center;justify-content:space-between;gap:20px}.error-top>span,.error-bottom{font:9px 'DM Mono';letter-spacing:1.3px;color:#aaa79d}.error-content{padding:100px 0;max-width:720px}.error-content>p{font:10px 'DM Mono';letter-spacing:1.5px;color:#c18a42}.error-content h1{font:600 clamp(58px,10vw,118px)/.9 'Playfair Display';letter-spacing:-4px;margin:25px 0}.error-content h1 em{color:#c18a42;font-weight:500}.error-content>span{display:block;max-width:390px;color:#aaa79d;font-size:13px;line-height:1.8}.error-actions{display:flex;align-items:center;gap:28px;margin-top:34px;flex-wrap:wrap}.error-actions button,.error-actions a{display:inline-flex;align-items:center;gap:18px;background:none;border:0;border-bottom:1px solid #c18a42;color:#f1eee6;padding:14px 0;font-size:12px}.error-actions button svg,.error-actions a svg{color:#c18a42}.error-bottom{border-top:1px solid #ffffff2b;padding-top:18px}@media(max-width:600px){.error-page{padding:26px 7%}.error-top>span,.error-bottom{font-size:7px}.error-content{padding:80px 0}.error-content h1{letter-spacing:-2px}}
+
+
+/* Navigation and ticket clarity */
+.section[id],.sessions[id],.partners[id],.notify[id]{scroll-margin-top:98px}
+.ticket-top b{max-width:145px;text-align:right;line-height:1.5}
+.ticket-card>button:focus-visible,.mobile-menu button:focus-visible{outline:2px solid var(--gold);outline-offset:5px}
+@media(max-width:800px){.section[id],.sessions[id],.partners[id],.notify[id]{scroll-margin-top:82px}.ticket-top{gap:10px}}
