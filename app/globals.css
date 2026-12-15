@@ -6,3 +6,15 @@
 .socials-note{font:8px 'DM Mono';letter-spacing:1px;color:#8d897e}
 :focus-visible{outline:2px solid #c18a42;outline-offset:4px}
 @media(prefers-reduced-motion:no-preference){.under-link,.ticket-card>button,.nav-cta,.button-light{transition:transform .25s ease,opacity .25s ease}.under-link:hover,.ticket-card>button:hover{transform:translateX(4px)}.button-light:hover,.nav-cta:hover{transform:translateY(-2px)}}
+
+
+/* Accessible navigation and launch-state panel */
+.skip-link{position:fixed;left:16px;top:12px;z-index:1000;transform:translateY(-160%);background:#f1eee6;color:#171713;padding:12px 16px;font-size:12px;border:1px solid var(--gold)}
+.skip-link:focus{transform:translateY(0)}
+#main-content{position:absolute;top:0;left:0}
+.notify-panel{width:min(410px,100%);border:1px solid #ffffff35;padding:28px;display:flex;flex-direction:column;align-items:flex-start}
+.notify-panel>span{font:9px 'DM Mono';letter-spacing:1.4px;color:#c18a42}
+.notify-panel strong{font:600 30px 'Playfair Display';margin:20px 0 8px}
+.notify-panel p{font-size:12px;line-height:1.8;color:#aaa79d;margin:0 0 24px}
+.notify-panel button{border:1px solid #ffffff38;background:transparent;color:#aaa79d;padding:13px 16px;font:9px 'DM Mono';letter-spacing:1px;cursor:not-allowed}
+@media(max-width:800px){.notify-panel{margin-top:36px}}
