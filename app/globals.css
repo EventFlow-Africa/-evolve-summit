@@ -162,3 +162,75 @@
 .registration-actions{display:flex;justify-content:space-between;gap:12px}
 .registration-footer{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;padding:35px 0 0;color:#8b8578;font-size:8px}
 @media(max-width:600px){.registration-header{height:70px;padding:0 6%}.registration-header>span{font-size:7px;text-align:right}.registration-wrap{padding:30px 6% 25px}.registration-heading{padding:45px 0 28px}.registration-heading h1{letter-spacing:-2px}.registration-panel{padding:22px 17px}.registration-panel-heading{display:block}.registration-panel-heading>span{display:block;margin-top:-15px;margin-bottom:20px}.registration-tier{gap:10px;padding:15px 11px}.tier-copy strong{font-size:12px}.tier-copy small{font-size:9px}.tier-price strong{font-size:14px}.registration-disabled-fields{grid-template-columns:1fr}.registration-footer{display:grid;line-height:1.7}.registration-status{line-height:1.8}.registration-step{font-size:8px;gap:6px}.registration-summary{gap:9px}.registration-summary>span{font-size:7px}.registration-summary>b{font-size:15px}}
+
+
+/* Organiser workspace setup preview */
+.organiser-shell{min-height:100vh;display:grid;grid-template-columns:244px minmax(0,1fr);background:#f0ede5;color:#191915;font-family:Manrope,Arial,sans-serif}
+.organiser-sidebar{background:#171713;color:#f0ede5;min-height:100vh;padding:28px 17px 22px;display:flex;flex-direction:column}
+.organiser-brand{font:600 22px 'Playfair Display';letter-spacing:-.6px;color:#f0ede5;text-decoration:none;padding:0 12px}
+.organiser-brand>span{font:10px Manrope;vertical-align:top;color:#c49a60}
+.organiser-brand small{display:block;font:8px 'DM Mono';letter-spacing:1.4px;color:#999487;margin-top:6px}
+.organiser-workspace-label{font:8px 'DM Mono';letter-spacing:1.5px;color:#77756b;padding:55px 12px 14px}
+.organiser-sidebar nav{display:grid;gap:5px}
+.organiser-nav{display:flex;align-items:center;gap:12px;padding:12px;border:0;background:transparent;color:#aaa79d;text-align:left;font-size:11px}
+.organiser-nav.active{background:#2b2a24;color:#f2eee5}
+.organiser-nav .nav-lock{margin-left:auto;opacity:.45}
+.organiser-sidebar-bottom{margin-top:auto;padding:17px 12px;border-top:1px solid #38372f;font:8px 'DM Mono';letter-spacing:1px;color:#d1b17d}
+.organiser-status-dot,.organiser-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#c49a60;margin-right:8px}
+.organiser-sidebar-bottom p{font:10px Manrope;color:#8f8b80;letter-spacing:0;margin:8px 0 0}
+.organiser-main{min-width:0;display:flex;flex-direction:column}
+.organiser-topbar{height:72px;border-bottom:1px solid #dcd6ca;padding:0 5%;display:flex;align-items:center;justify-content:space-between}
+.organiser-topbar>div{display:grid;gap:4px}
+.organiser-topbar>div span,.organiser-topbar>div strong{font:8px 'DM Mono';letter-spacing:1px;color:#827c70}
+.organiser-topbar>div strong{font-size:9px;color:#282720}
+.organiser-view-site,.organiser-doc-link{display:inline-flex;align-items:center;gap:8px;color:#8c693d;text-decoration:none;font-size:10px}
+.organiser-content{width:min(1120px,100%);padding:48px 5% 55px;margin:0 auto;flex:1}
+.organiser-page-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-bottom:30px}
+.organiser-page-heading h1{font:600 clamp(40px,5vw,66px)/.98 'Playfair Display';letter-spacing:-2px;margin:13px 0}
+.organiser-page-heading h1 em{font-weight:500;color:#b78342}
+.organiser-page-heading>div>p:last-child{font-size:11px;color:#777267;line-height:1.8;max-width:430px}
+.organiser-edition{text-align:right;font:8px/1.9 'DM Mono';letter-spacing:1px;color:#8d8577;padding-bottom:8px}
+.organiser-alert{display:flex;gap:15px;align-items:flex-start;padding:17px 19px;background:#e7dfd0;border:1px solid #d7cbb8;color:#9b7544;margin-bottom:23px}
+.organiser-alert>div{color:#282720}
+.organiser-alert strong{font-size:11px}
+.organiser-alert p{font-size:10px;line-height:1.7;color:#756e61;margin:5px 0 0}
+.organiser-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:15px}
+.organiser-metrics article,.organiser-card{background:#faf8f2;border:1px solid #e2ddd2;padding:21px}
+.organiser-metrics article{display:grid;gap:10px}
+.organiser-metrics article>span,.organiser-card .kicker{font:8px 'DM Mono';letter-spacing:1.3px;color:#948b7c}
+.organiser-metrics article>strong{font:600 18px 'Playfair Display';letter-spacing:-.2px}
+.organiser-metrics article>small{font-size:9px;color:#898273}
+.organiser-columns{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.organiser-card-head{display:flex;justify-content:space-between;align-items:flex-start}
+.organiser-card-head h2,.organiser-card h2{font:600 25px 'Playfair Display';letter-spacing:-.6px;margin:8px 0 20px}
+.organiser-details{margin:0}
+.organiser-details>div{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #e9e4da}
+.organiser-details dt{font-size:10px;color:#827b6e}
+.organiser-details dd{margin:0;text-align:right;font-size:10px;font-weight:600}
+.organiser-details dd small{display:inline-block;margin-left:5px;color:#a47740;font:7px 'DM Mono'}
+.organiser-disabled-action{margin-top:18px;display:inline-flex;gap:10px;align-items:center;padding:11px 13px;background:#e5e1d8;border:0;color:#8b8578;font-size:9px}
+.organiser-count{font:11px 'DM Mono';color:#b78342}
+.organiser-checklist{list-style:none;padding:0;margin:0;display:grid;gap:16px}
+.organiser-checklist li{display:flex;align-items:center;gap:11px;font-size:10px;color:#5f5a50}
+.organiser-checklist li>span{width:7px;height:7px;border:1px solid #b78342;border-radius:50%}
+.organiser-doc-link{margin-top:22px;font-size:9px}
+.organiser-wide{max-width:800px}
+.organiser-wide>p:not(.kicker){font-size:11px;line-height:1.9;color:#777267;max-width:610px}
+.organiser-ticket-list{display:grid;gap:8px;margin:25px 0}
+.organiser-ticket-list article{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:20px;padding:16px;background:#f0ede5}
+.organiser-ticket-list article>div{display:grid;gap:5px}
+.organiser-ticket-list article strong{font-size:12px}
+.organiser-ticket-list article small{font-size:9px;color:#827b6e}
+.organiser-ticket-list article>b{font-size:13px}
+.organiser-ticket-list article>span{font:8px 'DM Mono';letter-spacing:1px;color:#a47740}
+.organiser-muted{font-size:9px!important;color:#918a7c!important}
+.organiser-empty{display:grid;justify-items:center;gap:9px;padding:35px 15px;background:#f0ede5;color:#a17a46;text-align:center;margin-top:22px}
+.organiser-empty strong{font-size:11px;color:#282720}
+.organiser-empty span{font-size:9px;color:#817a6e}
+.organiser-payment-state{display:flex;align-items:center;gap:14px;padding:20px;background:#f0ede5;color:#a17a46;margin:22px 0}
+.organiser-payment-state>div{display:grid;gap:5px;color:#282720}
+.organiser-payment-state strong{font-size:11px}
+.organiser-payment-state span{font-size:9px;color:#827b6e}
+.organiser-footer{border-top:1px solid #dcd6ca;padding:20px 5%;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;font:8px 'DM Mono';letter-spacing:1px;color:#928b7e}
+@media(max-width:850px){.organiser-shell{grid-template-columns:190px minmax(0,1fr)}.organiser-columns{grid-template-columns:1fr}.organiser-sidebar{padding-left:12px;padding-right:12px}}
+@media(max-width:600px){.organiser-shell{display:block}.organiser-sidebar{min-height:auto;padding:17px 5% 12px}.organiser-brand{font-size:19px}.organiser-workspace-label{padding:20px 8px 8px}.organiser-sidebar nav{display:flex;overflow-x:auto;gap:5px;padding-bottom:3px}.organiser-nav{white-space:nowrap;padding:10px;font-size:9px}.organiser-nav .nav-lock{display:none}.organiser-sidebar-bottom{display:none}.organiser-topbar{height:58px;padding:0 5%}.organiser-content{padding:32px 5% 40px}.organiser-page-heading{display:block}.organiser-edition{text-align:left;display:block;margin-top:16px}.organiser-metrics{grid-template-columns:1fr}.organiser-metrics article{padding:16px}.organiser-card{padding:18px}.organiser-ticket-list article{gap:8px;grid-template-columns:1fr auto}.organiser-ticket-list article>span{grid-column:1/-1}.organiser-footer{font-size:7px;line-height:1.7}}
