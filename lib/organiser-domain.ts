@@ -114,3 +114,58 @@ export function canViewPayments(role: OrganiserRole): boolean {
 export function canManageEvent(role: OrganiserRole): boolean {
   return role === "owner" || role === "admin";
 }
+
+
+const registrationTransitions: Record<RegistrationStatus, readonly RegistrationStatus[]> = {
+  draft: ["pending_payment", "cancelled"],
+  pending_payment: ["confirmed", "cancelled"],
+  confirmed: ["refunded"],
+  cancelled: [],
+  refunded: []
+};
+
+const paymentTransitions: Record<PaymentStatus, readonly PaymentStatus[]> = {
+  created: ["pending", "failed"],
+  pending: ["successful", "failed", "reversed"],
+  successful: ["reversed", "refunded"],
+  failed: ["pending"],
+  reversed: ["refunded"],
+  refunded: []
+};
+
+/** Reject fractional, negative, unsafe or non-integer minor-unit amounts. */
+export function isValidMoneyAmount(amountMinor: number): boolean {
+  return Number.isSafeInteger(amountMinor) && amountMinor >= 0;
+}
+
+/** Explicit registration lifecycle; invalid jumps must be rejected by the server. */
+export function canTransitionRegistration(
+  current: RegistrationStatus,
+  next: RegistrationStatus
+): boolean {
+  return registrationTransitions[current].includes(next);
+}
+
+/** Explicit payment lifecycle; provider events must still be verified server-side. */
+export function canTransitionPayment(
+  current: PaymentStatus,
+  next: PaymentStatus
+): boolean {
+  return paymentTransitions[current].includes(next);
+}
+
+/** Validate the server-calculated order amount before creating a checkout session. */
+export function isValidOrderAmount(
+  unitPriceMinor: number,
+  quantity: number,
+  totalMinor: number
+): boolean {
+  return (
+    isValidMoneyAmount(unitPriceMinor) &&
+    Number.isSafeInteger(quantity) &&
+    quantity > 0 &&
+    Number.isSafeInteger(totalMinor) &&
+    totalMinor === unitPriceMinor * quantity &&
+    Number.isSafeInteger(totalMinor)
+  );
+}
