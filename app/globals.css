@@ -75,3 +75,8 @@
 .ticket-top b{max-width:145px;text-align:right;line-height:1.5}
 .ticket-card>button:focus-visible,.mobile-menu button:focus-visible{outline:2px solid var(--gold);outline-offset:5px}
 @media(max-width:800px){.section[id],.sessions[id],.partners[id],.notify[id]{scroll-margin-top:82px}.ticket-top{gap:10px}}
+
+
+/* Mobile navigation backdrop and layering */
+@media(max-width:800px){.mobile-menu{z-index:22;top:100px;max-height:calc(100svh - 100px);overflow-y:auto}.mobile-menu-backdrop{display:block;position:fixed;z-index:21;inset:100px 0 0;border:0;background:rgba(18,19,16,.42);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);width:100%;height:calc(100svh - 100px)}.menu-toggle{position:relative;z-index:23}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ticker div{animation:none}}
