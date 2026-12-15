@@ -52,3 +52,10 @@ Visit `/organiser` to review the proposed organiser workspace structure: event r
 - `lib/organiser-domain.ts` defines typed event, ticket, registration, payment, membership and audit contracts, plus small role-policy helpers.
 - `docs/organiser-dashboard-architecture.md` documents the required authentication, authorization, payment verification, audit and privacy controls.
 - These contracts are not a backend. No database, authentication provider, attendee collection or payment processing has been connected.
+
+
+## Public launch-readiness endpoint
+
+`GET /api/organiser/readiness` returns a deliberately limited, public-safe pre-launch status summary and a list of outstanding setup blockers. It contains no attendee records, organiser accounts, credentials or payment data. It is informational only and does not grant access to organiser controls.
+
+The organiser domain module also defines explicit registration/payment state transitions and integer-minor-unit order amount validation. These are domain helpers, not a substitute for server-side provider verification, database constraints or authorization.
