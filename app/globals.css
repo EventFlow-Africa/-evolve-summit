@@ -59,3 +59,8 @@
 .not-found-link b{color:#c18a42;font-size:17px}
 .not-found-bottom{border-top:1px solid #ffffff2b;padding-top:18px}
 @media(max-width:600px){.not-found{padding:26px 7%}.not-found-top>span{font-size:7px}.not-found-content{padding:80px 0}.not-found-content h1{letter-spacing:-3px}.not-found-bottom{font-size:7px}}
+
+
+/* Partner pathways */
+.partners-main{min-width:0}.partners-intro{max-width:560px}.partner-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:42px}.partner-grid article{min-height:230px;padding:23px 20px;border:1px solid #5c472f55;background:#ffffff18;display:flex;flex-direction:column}.partner-grid article>span{font:9px 'DM Mono';letter-spacing:1px;color:#5e482e}.partner-grid h3{font:600 23px/1.15 'Playfair Display';margin:34px 0 12px;color:#241d15}.partner-grid p{font-size:11px;line-height:1.75;color:#493a28;margin:0;max-width:250px}.partner-coming{margin-top:28px}.partner-note{line-height:1.7}
+@media(max-width:800px){.partner-grid{grid-template-columns:1fr}.partner-grid article{min-height:190px}.partner-grid h3{margin-top:25px}}
