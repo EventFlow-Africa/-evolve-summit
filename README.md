@@ -45,3 +45,10 @@ Import this repository into Vercel and use the default Next.js build settings. N
 ## Organiser workspace preview
 
 Visit `/organiser` to review the proposed organiser workspace structure: event readiness, event settings, draft ticket setup, attendee-management status and payment operations. This is a non-sensitive setup preview, not an authenticated admin dashboard. Do not add attendee records, credentials or private operational data until server-side authentication, authorization and persistence are implemented and tested.
+
+
+## Organiser backend foundation
+
+- `lib/organiser-domain.ts` defines typed event, ticket, registration, payment, membership and audit contracts, plus small role-policy helpers.
+- `docs/organiser-dashboard-architecture.md` documents the required authentication, authorization, payment verification, audit and privacy controls.
+- These contracts are not a backend. No database, authentication provider, attendee collection or payment processing has been connected.
