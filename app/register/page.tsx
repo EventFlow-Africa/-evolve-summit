@@ -3,12 +3,9 @@
 import Link from "next/link";
 import { useState } from "react";
 import { ArrowLeft, ArrowRight, Check, LockKeyhole } from "lucide-react";
+import { eventConfig, registrationConfig } from "../../lib/event-config";
 
-const tiers = [
-  { id: "explorer", name: "Explorer", price: "₦7,000", detail: "Your entry into the room" },
-  { id: "creator", name: "Creator", price: "₦15,000", regular: "₦20,000", detail: "For people building what comes next", featured: true },
-  { id: "executive", name: "Executive", price: "₦55,000", regular: "₦60,000", detail: "A closer seat to opportunity" }
-];
+const tiers = eventConfig.tickets.map((tier) => ({ id: tier.id, name: tier.name, price: tier.displayPrice, regular: "regularDisplayPrice" in tier ? tier.regularDisplayPrice : undefined, detail: tier.description, featured: "featured" in tier && tier.featured }));
 
 const stages = ["Ticket", "Attendee", "Payment"];
 
@@ -51,18 +48,18 @@ export default function RegistrationPreview() {
 
         {stage === 1 && <section className="registration-panel">
           <p className="kicker">STEP 02 / ATTENDEE DETAILS</p><h2>Who’s joining<br/><em>the room?</em></h2>
-          <div className="preview-lock"><LockKeyhole size={19}/><div><strong>Attendee form is not active</strong><p>We’ll enable name, email and attendee details once the organiser confirms the registration policy and event information. This preview does not accept or store personal data.</p></div></div>
+          <div className="preview-lock"><LockKeyhole size={19}/><div><strong>Attendee form is not active</strong><p>{registrationConfig.attendeeDetailsEnabled ? "Attendee details will be collected in the live registration flow." : "We’ll enable name, email and attendee details once the organiser confirms the registration policy and event information. This preview does not accept or store personal data."}</p></div></div>
           <div className="registration-disabled-fields"><label>FULL NAME<input disabled placeholder="Available when registration opens"/></label><label>EMAIL ADDRESS<input disabled placeholder="Available when registration opens"/></label></div>
           <div className="registration-actions"><button className="registration-secondary" onClick={() => setStage(0)}><ArrowLeft size={15}/> Back</button><button className="registration-primary" onClick={() => setStage(2)}>Preview payment stage <ArrowRight size={16}/></button></div>
         </section>}
 
         {stage === 2 && <section className="registration-panel">
           <p className="kicker">STEP 03 / PAYMENT</p><h2>Secure your<br/><em>place.</em></h2>
-          <div className="preview-lock"><LockKeyhole size={19}/><div><strong>Checkout is not connected</strong><p>Payment provider, final ticket prices, refund terms and order confirmation will be configured after the organiser approves the event setup. No payment can be made in this preview.</p></div></div>
+          <div className="preview-lock"><LockKeyhole size={19}/><div><strong>Checkout is not connected</strong><p>{registrationConfig.checkoutEnabled ? "Checkout will be available once the approved payment integration is configured." : "Payment provider, final ticket prices, refund terms and order confirmation will be configured after the organiser approves the event setup. No payment can be made in this preview."}</p></div></div>
           <div className="registration-summary"><span>PROVISIONAL SELECTION</span><strong>{ticket.name} ticket</strong><b>{ticket.price}</b></div>
           <button className="registration-secondary" onClick={() => setStage(1)}><ArrowLeft size={15}/> Back to attendee step</button>
         </section>}
-        <footer className="registration-footer"><span>EVOLVE BUSINESS SUMMIT · MARCH 2027 · NIGERIA</span><span>ORGANISED BY BLUE HORIZON ORGANIZATION</span></footer>
+        <footer className="registration-footer"><span>{eventConfig.name.toUpperCase()} · {eventConfig.dateLabel.toUpperCase()} · {eventConfig.locationLabel.toUpperCase()}</span><span>ORGANISED BY {eventConfig.organiser.toUpperCase()}</span></footer>
       </div>
     </main>
   );
