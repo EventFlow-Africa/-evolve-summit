@@ -17,10 +17,11 @@ npm run dev
 ## Verification
 ```bash
 npm run lint
+npm test
 npm run build
 ```
 
-GitHub Actions runs the type check and production build on pushes to `main` and pull requests.
+GitHub Actions runs the type check, domain/access policy tests and production build on pushes to `main` and pull requests. Tests cover organiser permissions, event scoping, registration/payment transitions, verified-payment confirmation and order amount validation.
 
 ## Current site sections
 - Summit introduction and theme: Building Beyond Survival
