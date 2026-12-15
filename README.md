@@ -14,16 +14,26 @@ npm install
 npm run dev
 ```
 
+## Verification
+```bash
+npm run lint
+npm run build
+```
+
+GitHub Actions runs the type check and production build on pushes to `main` and pull requests.
+
 ## Current site sections
 - Summit introduction and theme: Building Beyond Survival
 - Event experience and masterclasses
 - Speaker announcement placeholder
 - Ticket tiers and pricing
 - Partnerships and volunteering
-- FAQs and registration-interest section
+- FAQs and registration launch notice
 
 ## Event information
-The summit is planned for March 2027 in Nigeria. Exact date, venue, confirmed speakers, contact details and registration checkout are pending official confirmation. Do not publish invented event details.
+The summit is planned for March 2027 in Nigeria. Exact date, venue, confirmed speakers, official contact details, social accounts and registration checkout are pending confirmation by the organisers. Do not publish invented event details.
+
+Ticket prices currently displayed are the supplied draft tiers. Payment is not enabled. The registration notice is intentionally non-interactive until an approved signup or ticketing provider is configured.
 
 ## Deployment
-Import this repository into Vercel and use the default Next.js build settings.
+Import this repository into Vercel and use the default Next.js build settings. No deployment has been made from this repository yet.
