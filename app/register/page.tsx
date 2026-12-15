@@ -53,7 +53,7 @@ export default function RegistrationPreview() {
           <p className="kicker">STEP 02 / ATTENDEE DETAILS</p><h2>Who’s joining<br/><em>the room?</em></h2>
           <div className="preview-lock"><LockKeyhole size={19}/><div><strong>Attendee form is not active</strong><p>We’ll enable name, email and attendee details once the organiser confirms the registration policy and event information. This preview does not accept or store personal data.</p></div></div>
           <div className="registration-disabled-fields"><label>FULL NAME<input disabled placeholder="Available when registration opens"/></label><label>EMAIL ADDRESS<input disabled placeholder="Available when registration opens"/></label></div>
-          <div className="registration-actions"><button className="registration-secondary" onClick={() => setStage(0)}><ArrowLeft size={15}/> Back</button><button className="registration-primary" disabled>Continue <ArrowRight size={16}/></button></div>
+          <div className="registration-actions"><button className="registration-secondary" onClick={() => setStage(0)}><ArrowLeft size={15}/> Back</button><button className="registration-primary" onClick={() => setStage(2)}>Preview payment stage <ArrowRight size={16}/></button></div>
         </section>}
 
         {stage === 2 && <section className="registration-panel">
