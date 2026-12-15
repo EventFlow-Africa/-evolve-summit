@@ -148,7 +148,7 @@
 .registration-summary>strong{font:600 13px Manrope}
 .registration-summary>b{margin-left:auto;font:600 18px Manrope}
 .registration-primary,.registration-secondary{display:inline-flex;align-items:center;justify-content:center;gap:18px;padding:15px 18px;border:1px solid #171713;background:#171713;color:#f1eee6;font-size:11px}
-.registration-primary:disabled{opacity:.4;cursor:not--allowed}
+.registration-primary:disabled{opacity:.4;cursor:not-allowed}
 .registration-secondary{background:transparent;color:#171713}
 .registration-disclaimer{font-size:10px;line-height:1.7;color:#817b70;margin:17px 0 0}
 .preview-lock{display:flex;gap:16px;align-items:flex-start;padding:22px;background:#f2efe8;border:1px solid #d3c9b8;color:#a1763d;margin:24px 0}
