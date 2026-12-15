@@ -1,14 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect } from "react";
 import { ArrowUpRight, RefreshCw } from "lucide-react";
 
 export default function Error({ reset }: { error: Error & { digest?: string }; reset: () => void }) {
-  useEffect(() => {
-    // Keep the runtime error available to the framework without exposing details to visitors.
-  }, []);
-
   return (
     <main className="error-page">
       <div className="error-top"><Link className="wordmark" href="/">EVOLVE<span>®</span><small>BUSINESS SUMMIT</small></Link><span>AN UNEXPECTED INTERRUPTION</span></div>
