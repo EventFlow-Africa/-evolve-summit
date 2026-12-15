@@ -26,14 +26,16 @@ GitHub Actions runs the type check and production build on pushes to `main` and 
 - Summit introduction and theme: Building Beyond Survival
 - Event experience and masterclasses
 - Speaker announcement placeholder
-- Ticket tiers and pricing
+- Ticket tiers and pricing, sourced from central event configuration
+- Three-stage registration preview (ticket selection, attendee details and payment status)
+- Organiser launch checklist and activation safeguards
 - Partnerships and volunteering
 - FAQs and registration launch notice
 
 ## Event information
 The summit is planned for March 2027 in Nigeria. Exact date, venue, confirmed speakers, official contact details, social accounts and registration checkout are pending confirmation by the organisers. Do not publish invented event details.
 
-Ticket prices currently displayed are the supplied draft tiers. Payment is not enabled. The registration notice is intentionally non-interactive until an approved signup or ticketing provider is configured.
+Ticket prices currently displayed are the supplied draft tiers. Payment is not enabled. The registration journey is a preview only. Attendee fields are disabled, no personal data is submitted or stored, and payment is not connected. Event facts, ticket tiers and feature flags are centralised in `lib/event-config.ts`. Keep registration and payments disabled until the organiser approves the launch requirements in `docs/organiser-launch-checklist.md`.
 
 ## Deployment
 Import this repository into Vercel and use the default Next.js build settings. No deployment has been made from this repository yet.
