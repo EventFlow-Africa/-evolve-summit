@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowDown, ArrowRight, ArrowUpRight, Menu, X, Check } from "lucide-react";
 
@@ -16,6 +16,12 @@ export default function Home() {
   const reduceMotion = useReducedMotion();
   const [menu, setMenu] = useState(false);
   const [faq, setFaq] = useState<number | null>(0);
+  useEffect(() => {
+    if (!menu) return;
+    const closeOnEscape = (event: KeyboardEvent) => { if (event.key === "Escape") setMenu(false); };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [menu]);
   const go = (id: string) => { document.getElementById(id.toLowerCase())?.scrollIntoView({ behavior: "smooth" }); setMenu(false); };
   return <main>
     <a className="skip-link" href="#main-content">Skip to content</a>
