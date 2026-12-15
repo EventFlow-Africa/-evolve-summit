@@ -19,6 +19,26 @@ Before enabling private functionality:
    - **finance**: payment records, reconciliation and refunds.
    - **check_in**: minimum attendee identity and check-in state only; no payment details.
 5. Record sensitive administrative changes in an append-only audit trail.
+
+### Permission matrix
+
+The provider-neutral policy in `lib/organiser-access.ts` implements this baseline:
+
+| Permission | owner | admin | finance | check_in |
+| --- | :---: | :---: | :---: | :---: |
+| Manage event profile | Yes | Yes | — | — |
+| Manage ticket products | Yes | Yes | — | — |
+| Manage registrations | Yes | Yes | — | — |
+| View full attendee records | Yes | Yes | — | — |
+| View minimum check-in list | Yes | Yes | — | Yes |
+| Perform check-in | Yes | Yes | — | Yes |
+| View payment records | Yes | Yes | Yes | — |
+| Reconcile payments | Yes | Yes | Yes | — |
+| Manage organiser memberships | Yes | — | — | — |
+
+The check-in role must receive only the minimum attendee fields required at the check-in desk, even though it can access the check-in list. Finance users must not receive attendee identity fields unless a separately approved workflow requires them.
+
+`hasOrganiserPermission` checks active membership, exact event scope and the role's permission set. Its membership argument must come from a trusted server-side database lookup after authentication; never accept a role or membership object supplied by the browser. The helper is a policy primitive, not a route guard by itself. Every handler must authenticate, load the membership for the requested event, call the policy, and fail closed before reading or mutating protected data.
 6. Validate all input on the server, rate-limit authentication and sensitive mutations, and protect state-changing requests against CSRF where applicable.
 7. Keep secrets in the hosting provider's encrypted environment settings. Never commit provider keys, database credentials, session secrets or webhook signing secrets.
 
@@ -57,6 +77,7 @@ Before enabling private functionality:
 
 - [x] Create a visual organiser workspace preview.
 - [x] Define typed domain contracts and role-policy helpers.
+- [x] Add event-scoped least-privilege permission policy helpers.
 - [x] Document the security boundary and payment lifecycle.
 - [ ] Select and configure an authentication provider.
 - [ ] Select and configure a database/persistence layer.
