@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowDown, ArrowRight, ArrowUpRight, Menu, X, Check, ArrowUpRight as ExternalLink, Mail } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Menu, X, Check } from "lucide-react";
 
 const nav = ["About", "Experience", "Speakers", "Tickets", "Partners"];
 const reveal = { hidden: { opacity: 0, y: 26 }, visible: { opacity: 1, y: 0 } };
