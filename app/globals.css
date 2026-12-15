@@ -31,3 +31,16 @@
 @keyframes hero-ring-turn{to{transform:rotate(360deg)}}
 @keyframes orbit-breathe{0%,100%{box-shadow:0 0 0 15px #b17d3d12,0 0 0 30px #b17d3d0a}50%{box-shadow:0 0 0 22px #b17d3d10,0 0 0 42px #b17d3d08}}
 @media(max-width:800px){.experience-card:hover,.ticket-card:hover{transform:none;box-shadow:none}}
+
+
+/* Programme flow */
+.day-flow{margin-top:54px;border-top:1px solid #ffffff2b}
+.day-flow-heading{display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:18px 0 8px}
+.day-flow-heading>span,.day-flow-item>small{font:9px 'DM Mono';letter-spacing:1.2px;color:#c18a42}
+.day-flow-heading p{font-size:11px;color:#aaa79d;margin:0}
+.day-flow-item{display:grid;grid-template-columns:42px 1fr auto;align-items:center;gap:12px;padding:19px 0;border-top:1px solid #ffffff20}
+.day-flow-item>span{font:11px 'DM Mono';color:#c18a42}
+.day-flow-item strong{font:500 16px Manrope;color:#f1eee6}
+.day-flow-item p{font-size:11px;line-height:1.7;color:#aaa79d;margin:5px 0 0}
+.partner-coming{display:inline-block;margin-top:32px;padding:14px 17px;border:1px solid #5d482e;color:#4d3b25;font:9px 'DM Mono';letter-spacing:1px}
+@media(max-width:800px){.day-flow-heading{display:block}.day-flow-heading p{margin-top:8px}.day-flow-item{grid-template-columns:28px 1fr}.day-flow-item>small{grid-column:2}.day-flow-item strong{font-size:14px}}
