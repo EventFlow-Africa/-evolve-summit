@@ -56,7 +56,8 @@ export function hasOrganiserPermission(
   if (!membership || !membership.active || !eventId.trim()) return false;
   if (membership.eventId !== eventId) return false;
 
-  return rolePermissions[membership.role].includes(permission);
+  const permissions = rolePermissions[membership.role];
+  return permissions?.includes(permission) ?? false;
 }
 
 /** Useful for server handlers that need to fail closed on multiple permissions. */
