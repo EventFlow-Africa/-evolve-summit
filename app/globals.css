@@ -109,3 +109,56 @@
 @media(max-width:800px){.speaker-feature-intro{align-items:start}.notify{display:flex;flex-direction:column;align-items:stretch;gap:8px}.notify-panel{width:100%;margin-top:24px}.session-list>div:hover{padding-left:0}}
 @media(max-width:520px){.speaker-feature{padding:20px 17px}.speaker-feature-top{gap:8px;line-height:1.6}.speaker-categories article{gap:8px}.speaker-categories strong{font-size:13px}.speaker-categories p{font-size:10px}.hero-bottom p{max-width:290px}.hero-actions{align-items:flex-start;flex-direction:column}.manifesto-bottom{gap:12px;flex-direction:column}.footer-top{display:grid;grid-template-columns:1fr;gap:24px}.footer-top>p{order:initial}.socials{flex-wrap:wrap;gap:12px}}
 @media(min-width:801px) and (max-width:1100px){.header nav{gap:17px}.header nav button{font-size:11px}.section,.sessions,.partners{grid-template-columns:140px minmax(0,1fr);padding-left:7%;padding-right:7%}.experience-card{padding:21px}.ticket-card{padding:22px 17px}.ticket-top{font-size:8px}}
+
+
+/* Registration preview journey */
+.registration-page{min-height:100svh;background:var(--paper);color:var(--ink)}
+.registration-header{height:82px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.registration-header>span,.registration-back,.registration-status,.registration-step,.registration-panel-heading>span,.registration-summary>span,.registration-footer{font:9px 'DM Mono';letter-spacing:1px}
+.registration-header>span{color:#817b70}
+.registration-wrap{max-width:900px;margin:0 auto;padding:48px 28px 30px}
+.registration-back{display:inline-flex;align-items:center;gap:10px;color:#777267}
+.registration-heading{padding:55px 0 35px;max-width:590px}
+.registration-heading h1{font:600 clamp(58px,9vw,104px)/.9 'Playfair Display';letter-spacing:-4px;margin:18px 0}
+.registration-heading h1 em,.registration-panel h2 em{color:#b78342;font-weight:500}
+.registration-heading>p:last-child{max-width:420px;font-size:13px;line-height:1.8;color:#777267}
+.registration-status{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#e6dfd1;padding:16px;color:#6c5739;font-size:8px}
+.status-dot{width:7px;height:7px;border-radius:50%;background:#b78342}
+.registration-steps{display:grid;grid-template-columns:repeat(3,1fr);margin:35px 0 18px;border-bottom:1px solid var(--line)}
+.registration-step{display:flex;align-items:center;gap:10px;padding:0 0 15px;color:#a29b8d}
+.registration-step span{width:24px;height:24px;border:1px solid #bcb4a5;border-radius:50%;display:grid;place-items:center;font-size:9px}
+.registration-step.active{color:#171713}
+.registration-step.active span{background:#171713;color:#f1eee6;border-color:#171713}
+.registration-panel{background:#e8e3d9;padding:34px}
+.registration-panel-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
+.registration-panel-heading>span{color:#9b7746;font-size:8px}
+.registration-panel h2{font:600 clamp(38px,6vw,58px)/1 'Playfair Display';letter-spacing:-1.5px;margin:14px 0 30px}
+.registration-tier-list{display:grid;gap:9px}
+.registration-tier{width:100%;display:grid;grid-template-columns:24px minmax(0,1fr) auto;align-items:center;gap:15px;text-align:left;padding:19px;background:#f2efe8;border:1px solid transparent;color:var(--ink)}
+.registration-tier.selected{border-color:#b78342;background:#f6f1e7}
+.tier-radio{width:19px;height:19px;border:1px solid #aaa08f;border-radius:50%;display:grid;place-items:center;color:#fff}
+.selected .tier-radio{background:#b78342;border-color:#b78342}
+.tier-copy,.tier-price{display:grid;gap:5px}
+.tier-copy strong{font:600 14px Manrope}
+.tier-copy small,.tier-price del{font-size:10px;color:#817b70}
+.tier-price{text-align:right}
+.tier-price strong{font:600 17px Manrope}
+.registration-summary{display:flex;align-items:center;gap:15px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:19px 0;margin:25px 0}
+.registration-summary>span{font-size:8px;color:#8c8476}
+.registration-summary>strong{font:600 13px Manrope}
+.registration-summary>b{margin-left:auto;font:600 18px Manrope}
+.registration-primary,.registration-secondary{display:inline-flex;align-items:center;justify-content:center;gap:18px;padding:15px 18px;border:1px solid #171713;background:#171713;color:#f1eee6;font-size:11px}
+.registration-primary:disabled{opacity:.4;cursor:not--allowed}
+.registration-secondary{background:transparent;color:#171713}
+.registration-disclaimer{font-size:10px;line-height:1.7;color:#817b70;margin:17px 0 0}
+.preview-lock{display:flex;gap:16px;align-items:flex-start;padding:22px;background:#f2efe8;border:1px solid #d3c9b8;color:#a1763d;margin:24px 0}
+.preview-lock>div{color:var(--ink)}
+.preview-lock strong{font:600 14px Manrope}
+.preview-lock p{font-size:11px;line-height:1.8;color:#777267;margin:7px 0 0}
+.registration-disabled-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:25px 0}
+.registration-disabled-fields label{display:grid;gap:8px;font:8px 'DM Mono';letter-spacing:1px;color:#817b70}
+.registration-disabled-fields input{width:100%;padding:15px;background:#ded9cf;border:1px solid #d0c8ba;font:11px 'DM Sans'}
+.registration-disabled-fields input::placeholder{color:#9b9589}
+.registration-actions{display:flex;justify-content:space-between;gap:12px}
+.registration-footer{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;padding:35px 0 0;color:#8b8578;font-size:8px}
+@media(max-width:600px){.registration-header{height:70px;padding:0 6%}.registration-header>span{font-size:7px;text-align:right}.registration-wrap{padding:30px 6% 25px}.registration-heading{padding:45px 0 28px}.registration-heading h1{letter-spacing:-2px}.registration-panel{padding:22px 17px}.registration-panel-heading{display:block}.registration-panel-heading>span{display:block;margin-top:-15px;margin-bottom:20px}.registration-tier{gap:10px;padding:15px 11px}.tier-copy strong{font-size:12px}.tier-copy small{font-size:9px}.tier-price strong{font-size:14px}.registration-disabled-fields{grid-template-columns:1fr}.registration-footer{display:grid;line-height:1.7}.registration-status{line-height:1.8}.registration-step{font-size:8px;gap:6px}.registration-summary{gap:9px}.registration-summary>span{font-size:7px}.registration-summary>b{font-size:15px}}
