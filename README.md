@@ -28,6 +28,7 @@ GitHub Actions runs the type check and production build on pushes to `main` and 
 - Speaker announcement placeholder
 - Ticket tiers and pricing, sourced from central event configuration
 - Three-stage registration preview (ticket selection, attendee details and payment status)
+- Organiser workspace setup preview at `/organiser` (no private data or active controls)
 - Organiser launch checklist and activation safeguards
 - Partnerships and volunteering
 - FAQs and registration launch notice
@@ -39,3 +40,8 @@ Ticket prices currently displayed are the supplied draft tiers. Payment is not e
 
 ## Deployment
 Import this repository into Vercel and use the default Next.js build settings. No deployment has been made from this repository yet.
+
+
+## Organiser workspace preview
+
+Visit `/organiser` to review the proposed organiser workspace structure: event readiness, event settings, draft ticket setup, attendee-management status and payment operations. This is a non-sensitive setup preview, not an authenticated admin dashboard. Do not add attendee records, credentials or private operational data until server-side authentication, authorization and persistence are implemented and tested.
