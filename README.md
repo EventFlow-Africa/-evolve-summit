@@ -51,6 +51,7 @@ Visit `/organiser` to review the proposed organiser workspace structure: event r
 
 - `lib/organiser-domain.ts` defines typed event, ticket, registration, payment, membership and audit contracts, plus small role-policy helpers.
 - `docs/organiser-dashboard-architecture.md` documents the required authentication, authorization, payment verification, audit and privacy controls.
+- `lib/organiser-access.ts` defines event-scoped, least-privilege permission checks for trusted server-loaded memberships.
 - These contracts are not a backend. No database, authentication provider, attendee collection or payment processing has been connected.
 
 
