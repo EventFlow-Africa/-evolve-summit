@@ -65,7 +65,7 @@ When registration is approved, the full lifecycle must still follow these steps:
 4. Browser redirects to checkout; the return URL is informational only.
 5. A signed provider webhook is verified server-side. Also support provider-side transaction verification to reconcile missed webhooks.
 6. Verify order reference, amount, currency, provider account and transaction status before marking payment successful.
-7. Use idempotency/unique constraints so duplicate webhooks cannot create duplicate confirmations.
+7. Use idempotency/unique constraints so duplicate webhooks cannot create duplicate confirmations. `lib/registration-idempotency.ts` defines a pure replay/conflict decision and exact-match check for a provider-verified payment snapshot. The persistence layer must still enforce a unique `(event_id, idempotency_key)` constraint and perform lookup/insert atomically.
 8. Confirm registration only after verified payment. Record reversals/refunds as explicit state transitions.
 9. Send confirmation only after the server has committed the verified state.
 
@@ -82,6 +82,7 @@ When registration is approved, the full lifecycle must still follow these steps:
 - [x] Create a visual organiser workspace preview.
 - [x] Define typed domain contracts and role-policy helpers.
 - [x] Add a pre-launch guarded quote endpoint that uses server-owned ticket prices and creates no attendee or order records.
+- [x] Define tested idempotency replay/conflict rules and exact payment snapshot matching as provider-neutral domain helpers.
 - [x] Add event-scoped least-privilege permission policy helpers.
 - [x] Document the security boundary and payment lifecycle.
 - [ ] Select and configure an authentication provider.
