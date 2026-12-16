@@ -71,7 +71,7 @@ test("invalid hashes fail closed", () => {
 test("verified payment must exactly match provider, order, reference, amount and currency", () => {
   assert.equal(matchesVerifiedPayment(expected, verified), true);
   assert.equal(matchesVerifiedPayment(expected, { ...verified, amountMinor: 1499999 }), false);
-  assert.equal(matchesVerifiedPayment(expected, { ...verified, currency: "USD" as "NGN" }), false);
+  assert.equal(matchesVerifiedPayment(expected, { ...verified, currency: "USD" as unknown as "NGN" }), false);
   assert.equal(matchesVerifiedPayment(expected, { ...verified, orderReference: "OTHER" }), false);
   assert.equal(matchesVerifiedPayment(expected, { ...verified, providerReference: "OTHER" }), false);
   assert.equal(matchesVerifiedPayment(expected, { ...verified, provider: "flutterwave" }), false);
