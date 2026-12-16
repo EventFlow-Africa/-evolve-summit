@@ -21,7 +21,7 @@ npm test
 npm run build
 ```
 
-GitHub Actions runs the type check, domain/access policy tests and production build on pushes to `main` and pull requests. Tests cover organiser permissions, event scoping, registration/payment transitions, verified-payment confirmation, order amount validation and public launch-readiness safeguards attendee input validation and trusted registration quote calculations.
+GitHub Actions runs the type check, domain/access policy tests and production build on pushes to `main` and pull requests. Tests cover organiser permissions, event scoping, registration/payment transitions, verified-payment confirmation, order amount validation, public launch-readiness safeguards, attendee input validation and trusted registration quote calculations.
 
 ## Current site sections
 - Summit introduction and theme: Building Beyond Survival
@@ -62,3 +62,6 @@ Visit `/organiser` to review the proposed organiser workspace structure: event r
 `GET /api/organiser/readiness` returns a deliberately limited, public-safe pre-launch status summary and a list of outstanding setup blockers. It contains no attendee records, organiser accounts, credentials or payment data. It is informational only and does not grant access to organiser controls.
 
 The organiser domain module also defines explicit registration/payment state transitions and integer-minor-unit order amount validation. `lib/registration-validation.ts` provides provider-neutral validation for untrusted attendee payloads, with normalisation, field limits and bounded ticket quantity; it deliberately ignores client-supplied prices and privilege fields. `lib/registration-pricing.ts` calculates quotes from trusted event configuration only, converts NGN to kobo, and refuses quotes while registration/prices are unapproved or a tier is unavailable. `POST /api/register/quote` accepts only a small JSON tier/quantity request, ignores client-supplied amounts, applies no-store headers and returns a closed response until launch approval. It does not create orders or collect attendee data. Tests verify these boundaries. Readiness tests verify that the public status remains pre-launch, reports unresolved dependencies and excludes private operational data. These are domain helpers and tests, not a substitute for server-side provider verification, database constraints, rate limiting or authorization.
+
+
+The quote endpoint's request/response schema, error codes, security headers and remaining production requirements are documented in `docs/registration-api-contract.md`.
