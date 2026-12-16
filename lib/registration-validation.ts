@@ -42,7 +42,7 @@ export function validateAttendeeInput(input: unknown): AttendeeValidationResult 
     return { ok: false, errors: { fullName: "Submit attendee details as an object." } };
   }
 
-  const errors: AttendeeValidationResult extends { ok: false; errors: infer E } ? E : never = {};
+  const errors: Partial<Record<"fullName" | "email" | "phone" | "quantity", string>> = {};
   const fullName = cleanString(input.fullName);
   const email = cleanString(input.email)?.toLowerCase() ?? null;
   const rawPhone = input.phone;
