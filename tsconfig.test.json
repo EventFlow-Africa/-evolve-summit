@@ -8,7 +8,18 @@
     "skipLibCheck": true,
     "rootDir": ".",
     "outDir": ".test-build",
-    "types": ["node"]
+    "types": [
+      "node"
+    ]
   },
-  "include": ["tests/**/*.test.ts", "lib/organiser-access.ts", "lib/organiser-domain.ts", "lib/organiser-readiness.ts", "lib/event-config.ts", "lib/registration-validation.ts", "lib/registration-pricing.ts"]
+  "include": [
+    "tests/**/*.test.ts",
+    "lib/organiser-access.ts",
+    "lib/organiser-domain.ts",
+    "lib/organiser-readiness.ts",
+    "lib/event-config.ts",
+    "lib/registration-validation.ts",
+    "lib/registration-pricing.ts",
+    "lib/registration-idempotency.ts"
+  ]
 }
