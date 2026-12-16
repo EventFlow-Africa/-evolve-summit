@@ -10,5 +10,5 @@
     "outDir": ".test-build",
     "types": ["node"]
   },
-  "include": ["tests/**/*.test.ts", "lib/organiser-access.ts", "lib/organiser-domain.ts", "lib/organiser-readiness.ts", "lib/event-config.ts"]
+  "include": ["tests/**/*.test.ts", "lib/organiser-access.ts", "lib/organiser-domain.ts", "lib/organiser-readiness.ts", "lib/event-config.ts", "lib/registration-validation.ts"]
 }
