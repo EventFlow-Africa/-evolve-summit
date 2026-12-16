@@ -48,7 +48,16 @@ export function buildQuoteResponse(
   }
 
   // Return only the server-calculated quote. Unknown browser fields are discarded.
-  return Response.json({ ok: true, quote }, { status: 200, headers: responseHeaders });
+  return Response.json({
+    ok: true,
+    quote: {
+      tierId: quote.tierId,
+      quantity: quote.quantity,
+      currency: quote.currency,
+      unitAmountMinor: quote.unitAmountMinor,
+      totalAmountMinor: quote.totalAmountMinor
+    }
+  }, { status: 200, headers: responseHeaders });
 }
 
 export async function POST(request: Request) {
