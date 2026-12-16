@@ -55,6 +55,10 @@ The check-in role must receive only the minimum attendee fields required at the 
 
 ## Registration and payment lifecycle
 
+The current `POST /api/register/quote` endpoint is a deliberately limited pre-launch boundary: it accepts only a ticket tier and quantity, enforces a small JSON body limit, ignores client-supplied amounts, returns no-store responses and cannot create an order or accept attendee details. It remains closed while registration/pricing flags are false. It is not a payment endpoint.
+
+When registration is approved, the full lifecycle must still follow these steps:
+
 1. Server loads the active ticket product and calculates the amount from trusted configuration.
 2. Server creates a unique order reference and a pending registration/payment record.
 3. Server initializes checkout with the chosen provider using server-held credentials.
@@ -77,6 +81,7 @@ The check-in role must receive only the minimum attendee fields required at the 
 
 - [x] Create a visual organiser workspace preview.
 - [x] Define typed domain contracts and role-policy helpers.
+- [x] Add a pre-launch guarded quote endpoint that uses server-owned ticket prices and creates no attendee or order records.
 - [x] Add event-scoped least-privilege permission policy helpers.
 - [x] Document the security boundary and payment lifecycle.
 - [ ] Select and configure an authentication provider.
