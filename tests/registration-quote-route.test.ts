@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { buildQuoteResponse, POST } from "../app/api/register/quote/route";
+import { POST } from "../app/api/register/quote/route";
+import { buildQuoteResponse } from "../lib/registration-quote-response";
 import type { RegistrationPricingConfig } from "../lib/registration-pricing";
 
 function jsonRequest(body: string, contentType = "application/json") {
@@ -14,9 +15,7 @@ function jsonRequest(body: string, contentType = "application/json") {
 const approvedConfig: RegistrationPricingConfig = {
   registrationOpen: true,
   ticketPricesConfirmed: true,
-  tickets: [
-    { id: "creator", price: 15000, available: true }
-  ]
+  tickets: [{ id: "creator", price: 15000, available: true }]
 };
 
 test("quote endpoint refuses non-JSON requests", async () => {
@@ -36,7 +35,9 @@ test("quote endpoint rejects malformed and non-object JSON", async () => {
 });
 
 test("quote endpoint enforces a small request-body limit", async () => {
-  const response = await POST(jsonRequest(JSON.stringify({ tierId: "creator", quantity: 1, padding: "x".repeat(1100) })));
+  const response = await POST(jsonRequest(JSON.stringify({
+    tierId: "creator", quantity: 1, padding: "x".repeat(1100)
+  })));
   assert.equal(response.status, 413);
   assert.equal((await response.json()).error, "body_too_large");
 });
