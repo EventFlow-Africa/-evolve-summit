@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { POST } from "../app/api/register/quote/route";
+import { buildQuoteResponse, POST } from "../app/api/register/quote/route";
+import type { RegistrationPricingConfig } from "../lib/registration-pricing";
 
 function jsonRequest(body: string, contentType = "application/json") {
   return new Request("https://example.test/api/register/quote", {
@@ -9,6 +10,14 @@ function jsonRequest(body: string, contentType = "application/json") {
     body
   });
 }
+
+const approvedConfig: RegistrationPricingConfig = {
+  registrationOpen: true,
+  ticketPricesConfirmed: true,
+  tickets: [
+    { id: "creator", price: 15000, available: true }
+  ]
+};
 
 test("quote endpoint refuses non-JSON requests", async () => {
   const response = await POST(jsonRequest("tier=creator", "application/x-www-form-urlencoded"));
@@ -32,7 +41,7 @@ test("quote endpoint enforces a small request-body limit", async () => {
   assert.equal((await response.json()).error, "body_too_large");
 });
 
-test("quote endpoint keeps registration closed and never trusts a supplied amount", async () => {
+test("production route keeps registration closed and never trusts a supplied amount", async () => {
   const response = await POST(jsonRequest(JSON.stringify({
     tierId: "creator",
     quantity: 1,
@@ -46,7 +55,41 @@ test("quote endpoint keeps registration closed and never trusts a supplied amoun
 });
 
 test("quote endpoint rejects unknown ticket tiers", async () => {
-  const response = await POST(jsonRequest(JSON.stringify({ tierId: "premium-vip", quantity: 1 })));
+  const response = await buildQuoteResponse({ tierId: "premium-vip", quantity: 1 }, approvedConfig);
   assert.equal(response.status, 400);
   assert.equal((await response.json()).error, "invalid_tier");
+});
+
+test("approved quote uses server pricing and discards untrusted client fields", async () => {
+  const response = await buildQuoteResponse({
+    tierId: "creator",
+    quantity: 2,
+    amount: 1,
+    currency: "USD",
+    paymentStatus: "successful",
+    organiserRole: "owner"
+  }, approvedConfig);
+
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), {
+    ok: true,
+    quote: {
+      tierId: "creator",
+      quantity: 2,
+      currency: "NGN",
+      unitAmountMinor: 1500000,
+      totalAmountMinor: 3000000
+    }
+  });
+  assert.equal(response.headers.get("cache-control"), "no-store, max-age=0");
+});
+
+test("quote endpoint fails closed when trusted server pricing is invalid", async () => {
+  const invalidConfig: RegistrationPricingConfig = {
+    ...approvedConfig,
+    tickets: [{ id: "creator", price: Number.MAX_SAFE_INTEGER, available: true }]
+  };
+  const response = await buildQuoteResponse({ tierId: "creator", quantity: 1 }, invalidConfig);
+  assert.equal(response.status, 503);
+  assert.equal((await response.json()).error, "invalid_price");
 });
