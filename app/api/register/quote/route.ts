@@ -14,7 +14,7 @@ function errorResponse(status: number, error: string, message: string) {
 
 export async function POST(request: Request) {
   const contentType = request.headers.get("content-type") ?? "";
-  if (!/^application\\/json(?:\\s*;|$)/i.test(contentType)) {
+  if (!/^application\/json(?:\s*;|$)/i.test(contentType)) {
     return errorResponse(415, "content_type_required", "Send a JSON request body.");
   }
 
