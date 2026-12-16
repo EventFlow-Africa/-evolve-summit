@@ -74,6 +74,7 @@ test("approved quote uses server pricing and discards untrusted client fields", 
   assert.deepEqual(await response.json(), {
     ok: true,
     quote: {
+      ok: true,
       tierId: "creator",
       quantity: 2,
       currency: "NGN",
