@@ -3,11 +3,11 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "EVOLVE Business Summit 2027 | Building Beyond Survival",
-  description: "A gathering for founders, professionals and ambitious builders ready to move from survival to sustainable growth.",
+  description: "Join EVOLVE Business Summit, a gathering of entrepreneurs, professionals and ambitious individuals for practical business learning, networking, growth insights and new opportunities.",
   keywords: ["EVOLVE Business Summit", "business summit Nigeria", "entrepreneurship", "business growth", "March 2027"],
   openGraph: {
     title: "EVOLVE Business Summit 2027 | Building Beyond Survival",
-    description: "One room for bold ideas, practical knowledge and meaningful connections. March 2027, Nigeria.",
+    description: "A full day of practical learning, meaningful conversations and new opportunities with the people shaping Nigeria's business landscape.",
     type: "website",
     siteName: "EVOLVE Business Summit"
   },
