@@ -1150,3 +1150,8 @@ html{scroll-padding-top:125px}
 @media(max-width:700px){
  .footer-brand-mark{width:34px;height:34px;flex-basis:34px}
 }
+
+
+/* Official EVOLVE Business Summit logo from the approved reference site */
+.official-brand-logo{display:block;width:132px;height:auto;max-height:48px;object-fit:contain;object-position:left center}
+.footer-official-brand-logo{width:148px;max-height:54px}
