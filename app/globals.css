@@ -63,7 +63,29 @@ body {
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
-h1, h2, h3, h4 { font-family: var(--font-head); text-transform: uppercase; line-height: 1.08; letter-spacing: -0.02em; }
+
+/* ---------- HEADINGS (one place controls all of them) ---------- */
+h1, h2, h3, h4 {
+  font-family: var(--font-head);
+  text-transform: uppercase;
+  line-height: 1.15;       /* space between lines */
+  letter-spacing: 0.03em;  /* space between letters */
+  word-spacing: 0.1em;     /* space between words */
+}
+.font-head { letter-spacing: 0.03em; }
+
+/* Heading sizes: smaller number = smaller heading */
+h1 { zoom: 0.88; }
+h2 { zoom: 0.82; }
+h3 { zoom: 0.92; }
+
+/* Phones */
+@media (max-width: 640px) {
+  h1 { zoom: 0.68; }
+  h2 { zoom: 0.62; }
+  h3 { zoom: 0.85; }
+}
+
 ::selection { background: var(--color-magenta); color: white; }
 
 .grad-text {
