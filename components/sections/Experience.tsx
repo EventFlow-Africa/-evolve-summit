@@ -23,7 +23,7 @@ function Row({ i, t, onActive }: { i: number; t: string; onActive: (i: number) =
     >
       <motion.div animate={{ scaleX: active ? 1 : 0 }} transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }} className="absolute inset-x-0 top-0 h-[2px] origin-left bg-gradient-to-r from-sky via-violet to-magenta" />
       <div className="flex items-start gap-5 md:gap-10">
-        <motion.span animate={{ color: active ? "#38b6ff" : "rgba(255,255,255,0.22)", scale: active ? 1.12 : 1 }} className="w-16 origin-left font-head text-5xl font-extrabold tabular-nums md:w-24 md:text-7xl">
+        <motion.span animate={{ color: active ? "#38b6ff" : "rgba(255,255,255,0.22)", scale: active ? 1.12 : 1 }} className="w-[4.5rem] shrink-0 origin-left font-head text-4xl font-extrabold tabular-nums md:w-28 md:text-7xl">
           0{i + 1}
         </motion.span>
         <div className="flex-1">
