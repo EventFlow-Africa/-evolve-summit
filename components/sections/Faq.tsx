@@ -15,8 +15,8 @@ export default function Faq() {
             <span className="h-px w-10 bg-magenta" /> FAQ
           </p>
           <h2 className="text-[clamp(2.2rem,4.4vw,4rem)] font-extrabold text-ink">
-            <SplitText text="Questions," mode="flip" className="block" />
-            <SplitText text="answered." delay={0.2} className="block" charClassName="grad-text" />
+            <SplitText text="You may be" mode="flip" className="block" />
+            <SplitText text="wondering..." delay={0.2} className="block" charClassName="grad-text" />
           </h2>
         </div>
         <div className="lg:col-span-8">
