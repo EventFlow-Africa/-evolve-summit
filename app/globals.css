@@ -80,17 +80,13 @@ h3, h4 { line-height: 1.25; }
 p.font-head { line-height: 1.2; }
 
 /* Heading sizes: smaller number = smaller heading */
-h1 { zoom: 0.88; }
-h2 { zoom: 0.82; }
-h3 { zoom: 0.92; }
-p.font-head { zoom: 0.85; }
+h1 { zoom: 0.72; } h2 { zoom: 0.68; } h3 { zoom: 0.85; } p.font-head { zoom: 0.72; }
+
 
 /* Phones */
 @media (max-width: 640px) {
-  h1 { zoom: 0.68; }
-  h2 { zoom: 0.62; }
-  h3 { zoom: 0.85; }
-  p.font-head { zoom: 0.62; }
+  h1 { zoom: 0.58; } h2 { zoom: 0.54; } h3 { zoom: 0.8; } p.font-head { zoom: 0.54; }
+
 }
 
 ::selection { background: var(--color-magenta); color: white; }
