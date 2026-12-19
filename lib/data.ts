@@ -80,7 +80,7 @@ export const SPONSORSHIP_DECK_URL = "";
   PASS_PARAM: the selected pass is added to the link as ?pass=Executive+Pass.
   Set it to "" if you don't want anything added to the link.
 */
-export const WAITLIST_FORM_URL = "https://forms.eventflowafrica.com/f/join-our-team-a9976c";
+export const WAITLIST_FORM_URL = "https://forms.eventflowafrica.com/f/join-our-team-a9976";
 export const WAITLIST_FORM_PASS_PARAM = "pass";
 
 export const PARTNER_AREAS = [
