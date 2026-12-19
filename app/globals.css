@@ -1,0 +1,111 @@
+@import "tailwindcss";
+@import "@fontsource/dm-sans/400.css";
+@import "@fontsource/dm-sans/500.css";
+@import "@fontsource/dm-sans/700.css";
+@import "@fontsource/outfit/700.css";
+@import "@fontsource/outfit/800.css";
+
+/*
+  HEADLINE FONT: Codda
+  Drop your licensed Codda files into /public/fonts using these names
+  (any one of the formats is enough). Until then, Outfit is the fallback.
+*/
+@font-face {
+  font-family: "Codda";
+  src: url("/fonts/Codda.woff2") format("woff2"), url("/fonts/Codda.otf") format("opentype"),
+    url("/fonts/Codda.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@theme {
+  --font-head: "Codda", "Outfit", system-ui, sans-serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+
+  /* Brand colours (sampled from the prototype recording — swap for exact hex if you have them) */
+  --color-navy-950: #04072b;
+  --color-navy-900: #070b3a;
+  --color-navy-800: #0d1456;
+  --color-ink: #0b1050;
+  --color-sky: #38b6ff;
+  --color-sky-deep: #1e88e5;
+  --color-magenta: #d41fc4;
+  --color-violet: #6a1b9a;
+  --color-plum: #4a0a63;
+  --color-lime: #2fe04a;
+  --color-amber: #f5a524;
+  --color-mist: #f3f5fc;
+
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-float-slow: float 11s ease-in-out infinite;
+  --animate-spin-slow: spin 22s linear infinite;
+  --animate-shimmer: shimmer 5s linear infinite;
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-pulse-ring: pulse-ring 2.4s ease-out infinite;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-22px) rotate(8deg); }
+  }
+  @keyframes shimmer {
+    to { background-position: 200% center; }
+  }
+  @keyframes marquee {
+    to { transform: translateX(-50%); }
+  }
+  @keyframes pulse-ring {
+    0% { transform: scale(0.8); opacity: 0.7; }
+    100% { transform: scale(2.2); opacity: 0; }
+  }
+}
+
+html { scroll-behavior: smooth; background: var(--color-navy-950); overflow-x: clip; }
+body {
+  font-family: var(--font-body);
+  color: var(--color-ink);
+  background: var(--color-navy-950);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4 { font-family: var(--font-head); text-transform: uppercase; line-height: 0.95; letter-spacing: -0.01em; }
+
+::selection { background: var(--color-magenta); color: white; }
+
+.grad-text {
+  background: linear-gradient(90deg, #38b6ff, #a855f7, #d41fc4, #38b6ff);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 5s linear infinite;
+}
+.outline-text {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--stroke, #ffffff);
+}
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+.grid-bg-light {
+  background-image:
+    linear-gradient(rgba(11,16,80,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(11,16,80,0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+.noise::after {
+  content: "";
+  position: absolute; inset: 0; pointer-events: none; opacity: .06; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+@media (hover: hover) and (pointer: fine) {
+  body.has-cursor, body.has-cursor a, body.has-cursor button { cursor: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
