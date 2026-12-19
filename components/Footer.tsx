@@ -11,9 +11,8 @@ const EXPLORE = [
   ["Experience", "/#experience"],
 ];
 const INVOLVED = [
-  ["Get your ticket", "/register"],
+  ["Join waitlist", "/register"],
   ["Sponsorship", "/sponsorship"],
-  ["Volunteer", "/volunteer"],
 ];
 
 export default function Footer() {

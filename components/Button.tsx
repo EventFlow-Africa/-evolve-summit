@@ -35,6 +35,7 @@ export default function Button({
   size = "md",
   sparkle = true,
   disabled,
+  download,
 }: {
   href: string;
   children: ReactNode;
@@ -44,6 +45,7 @@ export default function Button({
   size?: "sm" | "md" | "lg";
   sparkle?: boolean;
   disabled?: boolean;
+  download?: boolean;
 }) {
   const [bursts, setBursts] = useState<number[]>([]);
   const pad = size === "sm" ? "px-4 py-2.5 text-[11px]" : size === "lg" ? "px-9 py-5 text-sm" : "px-6 py-3.5 text-xs";
@@ -59,6 +61,7 @@ export default function Button({
     <Magnetic strength={disabled ? 0 : 0.3}>
       <Link
         href={href}
+        download={download}
         data-cursor="button"
         onPointerEnter={burst}
         aria-disabled={disabled}

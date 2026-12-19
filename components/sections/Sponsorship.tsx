@@ -4,7 +4,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { PARTNER_AREAS } from "@/lib/data";
 import SplitText from "../SplitText";
-import Button from "../Button";
+import DeckButton from "../DeckButton";
 import ScrollWords from "../ScrollWords";
 import ParticleField from "../ParticleField";
 
@@ -28,15 +28,9 @@ export default function Sponsorship() {
           <p className="mt-8 max-w-lg text-lg text-ink/70">
             We welcome partnerships and sponsorship from organizations interested in entrepreneurship, business development, education, innovation and leadership.
           </p>
-          <div className="mt-9 flex flex-wrap gap-4">
-            <Button href="/sponsorship" variant="navy" disabled sparkle={false}>
-              View sponsorship deck
-            </Button>
-            <Button href="/sponsorship" variant="ghost-dark" icon={false}>
-              Discuss a partnership
-            </Button>
+          <div className="mt-9 text-ink">
+            <DeckButton variant="navy" />
           </div>
-          <p className="mt-3 text-xs text-ink/50">The deck will be available here soon.</p>
         </div>
 
         <div>

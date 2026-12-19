@@ -97,7 +97,7 @@ export default function Hero() {
             className="mt-9 flex flex-wrap gap-4"
           >
             <Button href="/register" size="lg">
-              Get your ticket
+              Join the waitlist
             </Button>
             <Button href="#experience" size="lg" variant="outline" icon={false}>
               Explore the sessions

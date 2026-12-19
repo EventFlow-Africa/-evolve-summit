@@ -8,7 +8,6 @@ import Speakers from "@/components/sections/Speakers";
 import Networking from "@/components/sections/Networking";
 import Tickets from "@/components/sections/Tickets";
 import Sponsorship from "@/components/sections/Sponsorship";
-import Volunteer from "@/components/sections/Volunteer";
 import Faq from "@/components/sections/Faq";
 import FinalCta from "@/components/sections/FinalCta";
 
@@ -25,7 +24,6 @@ export default function Home() {
       <Networking />
       <Tickets />
       <Sponsorship />
-      <Volunteer />
       <Faq />
       <FinalCta />
     </>

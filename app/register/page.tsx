@@ -1,8 +1,16 @@
 import type { Metadata } from "next";
-import ComingSoon from "@/components/ComingSoon";
+import { Suspense } from "react";
+import RegisterClient from "@/components/RegisterClient";
 
-export const metadata: Metadata = { title: "Register | EVOLVE Business Summit" };
+export const metadata: Metadata = {
+  title: "Join the waitlist | EVOLVE Business Summit",
+  description: "Ticket sales aren't open yet. Join the waitlist for EVOLVE Business Summit.",
+};
 
 export default function Page() {
-  return <ComingSoon title="Register" />;
+  return (
+    <Suspense fallback={null}>
+      <RegisterClient />
+    </Suspense>
+  );
 }

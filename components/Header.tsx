@@ -9,14 +9,11 @@ import { XShape, ChevronShape, EShape, RingShape } from "./Shapes";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
-  const [hidden, setHidden] = useState(false);
   const [solid, setSolid] = useState(false);
   const { scrollY } = useScroll();
 
   useMotionValueEvent(scrollY, "change", (v) => {
-    const prev = scrollY.getPrevious() ?? 0;
     setSolid(v > 40);
-    setHidden(v > 240 && v > prev && !open);
   });
   useEffect(() => {
     document.documentElement.style.overflow = open ? "hidden" : "";
@@ -26,10 +23,10 @@ export default function Header() {
     <>
       <motion.header
         initial={{ y: -90 }}
-        animate={{ y: hidden ? -90 : 0 }}
+        animate={{ y: 0 }}
         transition={{ duration: 0.45, ease: [0.76, 0, 0.24, 1] }}
-        className={`fixed inset-x-0 top-0 z-[100] flex items-center justify-between px-5 py-3 transition-colors duration-500 md:px-8 ${
-          solid ? "bg-navy-900/80 backdrop-blur-xl" : "bg-transparent"
+        className={`fixed inset-x-0 top-0 z-[110] flex items-center justify-between px-5 py-3 transition-colors duration-500 md:px-8 ${
+          solid && !open ? "bg-navy-900/85 backdrop-blur-xl" : "bg-transparent"
         }`}
       >
         <Link href="/" data-cursor="logo" aria-label="EVOLVE Business Summit — home">
@@ -38,9 +35,10 @@ export default function Header() {
           </motion.div>
         </Link>
         <div className="flex items-center gap-2 md:gap-3">
+          <div className={`flex items-center gap-2 transition-opacity duration-300 md:gap-3 ${open ? "pointer-events-none opacity-0" : "opacity-100"}`}>
           <span className="hidden sm:block">
             <Button href="/register" size="sm" variant="sky">
-              Get your ticket
+              Join waitlist
             </Button>
           </span>
           <span className="hidden md:block">
@@ -48,10 +46,11 @@ export default function Header() {
               Become a sponsor
             </Button>
           </span>
+          </div>
           <button
             onClick={() => setOpen((o) => !o)}
             aria-label={open ? "Close menu" : "Open menu"}
-            className="relative z-[110] grid h-11 w-11 place-items-center rounded-full text-white transition-colors hover:bg-white/10"
+            className="relative grid h-11 w-11 place-items-center rounded-full text-white transition-colors hover:bg-white/10"
           >
             <span className="relative block h-3.5 w-6">
               <motion.span className="absolute left-0 h-[2px] w-full bg-white" animate={{ top: open ? 6 : 0, rotate: open ? 45 : 0 }} />
@@ -70,7 +69,7 @@ export default function Header() {
             animate={{ clipPath: "circle(160% at calc(100% - 44px) 36px)" }}
             exit={{ clipPath: "circle(0px at calc(100% - 44px) 36px)" }}
             transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
-            className="fixed inset-0 z-[105] overflow-hidden bg-gradient-to-br from-navy-950 via-navy-900 to-plum grid-bg"
+            className="fixed inset-0 z-[105] overflow-y-auto overflow-x-hidden bg-navy-950 bg-gradient-to-br from-navy-950 via-navy-900 to-plum grid-bg"
           >
             <motion.div animate={{ rotate: 360 }} transition={{ duration: 40, repeat: Infinity, ease: "linear" }} className="absolute -right-32 -bottom-32 h-[480px] w-[480px] opacity-20">
               <XShape color="#38b6ff" className="h-full w-full" />
@@ -85,7 +84,7 @@ export default function Header() {
               <ChevronShape className="h-full w-full" />
             </motion.div>
 
-            <nav className="relative flex h-full flex-col justify-center gap-1 px-8 md:px-24">
+            <nav className="relative flex min-h-full flex-col justify-center gap-1 px-8 py-28 md:px-24">
               {NAV.map((n, i) => (
                 <div key={n.href + n.label} className="overflow-hidden">
                   <motion.div

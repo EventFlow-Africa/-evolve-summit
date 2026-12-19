@@ -32,7 +32,7 @@ export default function FinalCta() {
 
         <motion.div initial={{ opacity: 0, scale: 0.8 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ delay: 0.9, type: "spring" }} className="mt-12 flex flex-wrap justify-center gap-4">
           <Button href="/register" size="lg">
-            Get your ticket
+            Join waitlist
           </Button>
           <Button href="/sponsorship" size="lg" variant="outline" icon={false}>
             Become a sponsor

@@ -82,7 +82,7 @@ export default function Experience() {
               Learn from experienced professionals and gain insights you can actually put to work.
             </motion.p>
             <div className="mt-8">
-              <Button href="/register">Get your ticket</Button>
+              <Button href="/register">Join waitlist</Button>
             </div>
           </div>
         </div>
