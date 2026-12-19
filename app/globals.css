@@ -1,22 +1,22 @@
 @import "tailwindcss";
 
-
 /*
   HEADLINE FONT: Codda
-  Drop your licensed Codda files into /public/fonts using these names
-  (any one of the formats is enough). Until then, Outfit is the fallback.
+  Font files live in /public/fonts (codda-regular.otf and codda-regular.ttf).
+  If they are missing, Outfit is used instead.
 */
 @font-face {
   font-family: "Codda";
-  src: url("/fonts/Codda.woff2") format("woff2"), url("/fonts/Codda.otf") format("opentype"),
-    url("/fonts/Codda.ttf") format("truetype");
+  src: url("/fonts/codda-regular.otf") format("opentype"),
+    url("/fonts/codda-regular.ttf") format("truetype");
   font-weight: 100 900;
+  font-style: normal;
   font-display: swap;
 }
 
 @theme {
-  --font-head: "Codda", "Outfit", system-ui, sans-serif;
-  --font-body: "DM Sans", system-ui, sans-serif;
+  --font-head: "Codda", var(--font-outfit), system-ui, sans-serif;
+  --font-body: var(--font-dm-sans), system-ui, sans-serif;
 
   /* Brand colours (sampled from the prototype recording — swap for exact hex if you have them) */
   --color-navy-950: #04072b;
