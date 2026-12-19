@@ -10,6 +10,16 @@ import { useReady } from "@/lib/ready";
 /** Your hero picture lives at public/images/hero-poster.jpg */
 const POSTER = "/images/hero-poster.jpg";
 
+const MASK_RADIAL = "radial-gradient(ellipse 56% 56% at 50% 54%, #000 66%, transparent 100%)";
+const MASK_BOTTOM = "linear-gradient(to bottom, #000 0%, #000 82%, transparent 99%)";
+/** fades the sides and fully hides the cut-off legs at the bottom of the picture */
+const MASK = {
+  WebkitMaskImage: `${MASK_RADIAL}, ${MASK_BOTTOM}`,
+  maskImage: `${MASK_RADIAL}, ${MASK_BOTTOM}`,
+  WebkitMaskComposite: "source-in",
+  maskComposite: "intersect",
+} as React.CSSProperties;
+
 const RAINBOW = ["#ff3d9a", "#ff8a1f", "#ffd21f", "#2fe04a", "#1fd6e0", "#38b6ff", "#b26bff"];
 
 /** floating word-pills around the picture */
@@ -120,7 +130,7 @@ export default function Hero() {
       <div className="relative mx-auto grid min-h-[calc(100vh-6rem)] max-w-[1500px] items-center gap-6 px-5 pb-20 md:px-10 lg:grid-cols-12">
         {/* ---------- picture ---------- */}
         <div
-          className="relative z-10 mx-auto w-full max-w-[560px] cursor-pointer lg:order-2 lg:col-span-6 lg:max-w-[640px]"
+          className="relative z-10 mx-auto w-full max-w-[560px] cursor-pointer lg:order-2 lg:col-span-6 lg:max-w-[min(640px,calc((100vh-9rem)*0.8))]"
           onClick={() => setBurst((n) => n + 1)}
         >
           {PILLS.map((p) => (
@@ -154,7 +164,7 @@ export default function Hero() {
                 animate={{ y: [0, -12, 0] }}
                 transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
                 className="absolute inset-0"
-                style={{ WebkitMaskImage: "radial-gradient(ellipse 56% 56% at 50% 54%, #000 66%, transparent 100%)", maskImage: "radial-gradient(ellipse 56% 56% at 50% 54%, #000 66%, transparent 100%)" }}
+                style={MASK}
               >
                 <Image
                   src={POSTER}
@@ -179,7 +189,7 @@ export default function Hero() {
         </div>
 
         {/* ---------- words ---------- */}
-        <motion.div style={{ y: textY, opacity: fade }} className="z-10 lg:order-1 lg:col-span-6">
+        <motion.div style={{ y: textY }} className="z-10 lg:order-1 lg:col-span-6">
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             animate={ready ? { opacity: 1, x: 0 } : {}}
