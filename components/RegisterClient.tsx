@@ -125,7 +125,7 @@ export default function RegisterClient() {
 
               <div className="relative">
                 {pass ? (
-                  <motion.div key={pass.id} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="mb-6">
+                  <motion.div key={`summary-${pass.id}`} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="mb-6">
                     <p className="text-[11px] font-bold tracking-[0.25em] text-sky uppercase">Selected pass</p>
                     <p className="mt-1 text-xl font-extrabold">{pass.name}</p>
                   </motion.div>
@@ -138,7 +138,7 @@ export default function RegisterClient() {
                   <p className="mt-1.5 text-white/75">Join the waitlist and you&apos;ll be among the first to hear when they open.</p>
                 </div>
 
-                {pass && <EmbeddedForm key={pass.id} url={formUrl(pass.name)} title={`Join the waitlist for the ${pass.name}`} />}
+                {pass && <EmbeddedForm key={`form-${pass.id}`} url={formUrl(pass.name)} title={`Join the waitlist for the ${pass.name}`} />}
 
                 <p className="mt-6 text-xs leading-relaxed text-white/55">
                   Joining the waitlist doesn&apos;t reserve a ticket and doesn&apos;t require any payment. We&apos;ll only use your details to tell you when ticket sales open.
