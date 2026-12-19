@@ -4,6 +4,7 @@ import Intro from "@/components/sections/Intro";
 import About from "@/components/sections/About";
 import Audience from "@/components/sections/Audience";
 import Experience from "@/components/sections/Experience";
+import Masterclass from "@/components/sections/Masterclass";
 import Speakers from "@/components/sections/Speakers";
 import Networking from "@/components/sections/Networking";
 import Tickets from "@/components/sections/Tickets";
@@ -19,6 +20,7 @@ export default function Home() {
       <About />
       <Audience />
       <Experience />
+      <Masterclass />
       <Speakers />
       <Networking />
       <Tickets />
