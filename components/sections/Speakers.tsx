@@ -15,13 +15,21 @@ function SpeakerCard({ label, Shape, big, i }: { label: string; Shape: typeof XS
       <div className={`relative flex flex-col justify-between overflow-hidden rounded-3xl border border-white/15 bg-gradient-to-b from-white/[0.07] to-white/[0.02] p-6 backdrop-blur ${big ? "h-[380px]" : "h-[320px]"}`}>
         <div className="absolute inset-0 grid-bg opacity-60" />
         <span className="relative w-fit rounded-[3px] bg-white/10 px-3 py-1.5 text-[10px] font-bold tracking-[0.25em] text-white/80 uppercase">{label}</span>
-        <motion.div
-          animate={{ y: [0, -14, 0], rotate: [0, i % 2 ? -10 : 10, 0] }}
-          transition={{ duration: 4 + i * 0.6, repeat: Infinity, ease: "easeInOut" }}
-          className={`relative mx-auto ${big ? "h-32 w-32" : "h-24 w-24"} drop-shadow-[0_0_40px_rgba(212,31,196,0.5)]`}
-        >
-          <Shape className="h-full w-full" />
-        </motion.div>
+        <div className={`relative mx-auto ${big ? "h-32 w-32" : "h-24 w-24"}`}>
+          {/* soft ground shadow that shrinks and fades as the shape floats up */}
+          <motion.div
+            animate={{ scaleX: [1, 0.7, 1], opacity: [0.45, 0.2, 0.45] }}
+            transition={{ duration: 4 + i * 0.6, repeat: Infinity, ease: "easeInOut" }}
+            className="absolute -bottom-5 left-1/2 h-3 w-4/5 -translate-x-1/2 rounded-[50%] bg-black blur-md"
+          />
+          <motion.div
+            animate={{ y: [0, -14, 0], rotate: [0, i % 2 ? -10 : 10, 0] }}
+            transition={{ duration: 4 + i * 0.6, repeat: Infinity, ease: "easeInOut" }}
+            className="relative h-full w-full drop-shadow-[0_8px_10px_rgba(0,0,0,0.35)]"
+          >
+            <Shape className="h-full w-full" />
+          </motion.div>
+        </div>
         <div className="relative">
           <h3 className="text-2xl font-extrabold text-white">To be announced</h3>
           <p className="mt-1 text-sm text-white/60">Speaker details will be shared soon.</p>
