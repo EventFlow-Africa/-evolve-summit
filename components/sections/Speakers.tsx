@@ -4,17 +4,37 @@ import { useRef } from "react";
 import SplitText from "../SplitText";
 import Tilt from "../Tilt";
 import Button from "../Button";
-import { ChevronShape, DiamondShape, EShape, RingShape, XShape } from "../Shapes";
+import { DiamondShape, EShape, RingShape, XShape } from "../Shapes";
 
-const KEY = [XShape, ChevronShape, EShape];
+/** Keynote placeholder portraits (replace the files in public/images with real photos later) */
+const KEY_IMG = ["/images/speaker-1.png", "/images/speaker-2.png", "/images/speaker-3.png"];
+const KEY_GLOW = ["#38b6ff", "#d41fc4", "#2fe04a"];
 const PANEL = [DiamondShape, RingShape, XShape, EShape];
 
-function SpeakerCard({ label, Shape, big, i }: { label: string; Shape: typeof XShape; big?: boolean; i: number }) {
+function SpeakerCard({ label, Shape, big, i, img, glow }: { label: string; Shape?: typeof XShape; big?: boolean; i: number; img?: string; glow?: string }) {
   return (
     <Tilt className={`shrink-0 ${big ? "w-[78vw] md:w-[30vw] md:max-w-[460px]" : "w-[62vw] md:w-[22vw] md:max-w-[330px]"}`}>
       <div className={`relative flex flex-col justify-between overflow-hidden rounded-3xl border border-white/15 bg-gradient-to-b from-white/[0.07] to-white/[0.02] p-6 backdrop-blur ${big ? "h-[380px]" : "h-[320px]"}`}>
         <div className="absolute inset-0 grid-bg opacity-60" />
+        {img && (
+          <>
+            <motion.div
+              className="absolute top-[12%] left-1/2 h-[70%] w-[80%] -translate-x-1/2 rounded-full blur-3xl"
+              style={{ background: glow, opacity: 0.35 }}
+              animate={{ scale: [1, 1.15, 1] }}
+              transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+            />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={img}
+              alt=""
+              className="absolute inset-x-0 bottom-0 h-[88%] w-full object-cover object-top"
+              style={{ WebkitMaskImage: "linear-gradient(to bottom,#000 55%,transparent 98%)", maskImage: "linear-gradient(to bottom,#000 55%,transparent 98%)" }}
+            />
+          </>
+        )}
         <span className="relative w-fit rounded-[3px] bg-white/10 px-3 py-1.5 text-[10px] font-bold tracking-[0.25em] text-white/80 uppercase">{label}</span>
+        {Shape ? (
         <div className={`relative mx-auto ${big ? "h-32 w-32" : "h-24 w-24"}`}>
           {/* soft ground shadow that shrinks and fades as the shape floats up */}
           <motion.div
@@ -30,6 +50,9 @@ function SpeakerCard({ label, Shape, big, i }: { label: string; Shape: typeof XS
             <Shape className="h-full w-full" />
           </motion.div>
         </div>
+        ) : (
+          <div />
+        )}
         <div className="relative">
           <h3 className="text-2xl font-extrabold text-white">To be announced</h3>
           <p className="mt-1 text-sm text-white/60">Speaker details will be shared soon.</p>
@@ -69,8 +92,8 @@ export default function Speakers() {
       <motion.div style={{ rotate: rot }} className="relative mt-16 flex flex-col gap-6">
         <p className="px-5 text-[11px] font-bold tracking-[0.3em] text-white/50 uppercase md:px-10">Keynote speakers</p>
         <motion.div style={{ x: x1 }} className="flex w-max gap-6 pl-5 md:pl-10">
-          {KEY.map((S, i) => (
-            <SpeakerCard key={i} label={`Keynote 0${i + 1}`} Shape={S} big i={i} />
+          {KEY_IMG.map((src, i) => (
+            <SpeakerCard key={i} label={`Keynote 0${i + 1}`} img={src} glow={KEY_GLOW[i]} big i={i} />
           ))}
         </motion.div>
         <p className="mt-6 px-5 text-[11px] font-bold tracking-[0.3em] text-white/50 uppercase md:px-10">Panelists</p>
