@@ -1,6 +1,6 @@
 "use client";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import SplitText from "../SplitText";
 import Tilt from "../Tilt";
 import Button from "../Button";
@@ -13,7 +13,7 @@ const PANEL = [DiamondShape, RingShape, XShape, EShape];
 
 function SpeakerCard({ label, Shape, big, i, img, glow }: { label: string; Shape?: typeof XShape; big?: boolean; i: number; img?: string; glow?: string }) {
   return (
-    <Tilt className={`shrink-0 ${big ? "w-[78vw] md:w-[30vw] md:max-w-[460px]" : "w-[62vw] md:w-[22vw] md:max-w-[330px]"}`}>
+    <Tilt className={`shrink-0 ${big ? "w-full md:w-[30vw] md:max-w-[460px]" : "w-full md:w-[22vw] md:max-w-[330px]"}`}>
       <div className={`relative flex flex-col justify-between overflow-hidden rounded-3xl border border-white/15 bg-gradient-to-b from-white/[0.07] to-white/[0.02] p-6 backdrop-blur ${big ? "h-[380px]" : "h-[320px]"}`}>
         <div className="absolute inset-0 grid-bg opacity-60" />
         {img && (
@@ -69,6 +69,15 @@ export default function Speakers() {
   const x1 = useTransform(scrollYProgress, [0, 1], ["18%", "-34%"]);
   const x2 = useTransform(scrollYProgress, [0, 1], ["-40%", "12%"]);
   const rot = useTransform(scrollYProgress, [0, 1], [-1.5, 1.5]);
+  // on phones the cards stack vertically instead of sliding sideways
+  const [wide, setWide] = useState(true);
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 768px)");
+    const set = () => setWide(mq.matches);
+    set();
+    mq.addEventListener("change", set);
+    return () => mq.removeEventListener("change", set);
+  }, []);
 
   return (
     <section ref={ref} id="speakers" className="relative overflow-hidden bg-gradient-to-b from-navy-950 via-navy-900 to-plum py-28 text-white md:py-40">
@@ -89,15 +98,15 @@ export default function Speakers() {
         </div>
       </div>
 
-      <motion.div style={{ rotate: rot }} className="relative mt-16 flex flex-col gap-6">
+      <motion.div style={wide ? { rotate: rot } : undefined} className="relative mt-16 flex flex-col gap-6">
         <p className="px-5 text-[11px] font-bold tracking-[0.3em] text-white/50 uppercase md:px-10">Keynote speakers</p>
-        <motion.div style={{ x: x1 }} className="flex w-max gap-6 pl-5 md:pl-10">
+        <motion.div style={wide ? { x: x1 } : undefined} className="flex flex-col gap-6 px-5 md:w-max md:flex-row md:pr-0 md:pl-10">
           {KEY_IMG.map((src, i) => (
             <SpeakerCard key={i} label={`Keynote 0${i + 1}`} img={src} glow={KEY_GLOW[i]} big i={i} />
           ))}
         </motion.div>
         <p className="mt-6 px-5 text-[11px] font-bold tracking-[0.3em] text-white/50 uppercase md:px-10">Panelists</p>
-        <motion.div style={{ x: x2 }} className="flex w-max gap-6 pl-5 md:pl-10">
+        <motion.div style={wide ? { x: x2 } : undefined} className="flex flex-col gap-6 px-5 md:w-max md:flex-row md:pr-0 md:pl-10">
           {PANEL.map((S, i) => (
             <SpeakerCard key={i} label={`Panelist 0${i + 1}`} Shape={S} i={i + 3} />
           ))}
