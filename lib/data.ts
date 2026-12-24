@@ -73,7 +73,7 @@ export type PassId = (typeof PASSES)[number]["id"];
   2. Set the path below: "/ebs-sponsorship-deck.pdf"  (or a full https:// link)
   While this is empty, the download button shows as "available soon".
 */
-export const SPONSORSHIP_DECK_URL = "";
+export const SPONSORSHIP_DECK_URL = "/EBS-Sponsorship-Deck.pdf";
 
 /*
   WAITLIST FORM (EventFlow) — paste your form link here. No .env file needed.
