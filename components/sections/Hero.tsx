@@ -232,9 +232,9 @@ export default function Hero() {
             <Button href="/register" size="lg">
               Join the waitlist
             </Button>
-            <Button href="#experience" size="lg" variant="outline" icon={false}>
-              Explore the sessions
-            </Button>
+            <Button href="/sponsorship" size="lg" variant="outline" icon={false}>
+  Become a partner
+</Button>
           </motion.div>
           <motion.p initial={{ opacity: 0 }} animate={ready ? { opacity: 1 } : {}} transition={{ delay: 2.2 }} className="mt-5 text-xs font-semibold tracking-widest text-white/60 uppercase">
             Tap the picture for a surprise 🎉
