@@ -6,6 +6,7 @@ import SplitText from "./SplitText";
 import ScrollWords from "./ScrollWords";
 import ParticleField from "./ParticleField";
 import DeckButton from "./DeckButton";
+import WhatsAppButton from "./WhatsAppButton";
 import SafeImage from "./SafeImage";
 import Tilt from "./Tilt";
 import { ChevronShape, DiamondShape, RingShape, XShape } from "./Shapes";
@@ -40,7 +41,10 @@ export default function SponsorshipPage() {
               EVOLVE Business Summit provides an opportunity for organizations, brands, businesses and individuals to connect with an ambitious audience and support business development.
             </motion.p>
             <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.1 }} className="mt-9">
-              <DeckButton size="lg" />
+              <div className="flex flex-wrap items-start gap-4">
+                <DeckButton size="lg" />
+                <WhatsAppButton size="lg" />
+              </div>
             </motion.div>
           </motion.div>
 
@@ -155,7 +159,10 @@ export default function SponsorshipPage() {
             text="YOUR PARTNERSHIP IS MORE THAN VISIBILITY. IT IS AN OPPORTUNITY TO CONTRIBUTE TO GROWTH."
           />
           <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mt-12">
-            <DeckButton size="lg" variant="white" />
+            <div className="flex flex-wrap items-start gap-4">
+              <DeckButton size="lg" variant="white" />
+              <WhatsAppButton size="lg" />
+            </div>
           </motion.div>
         </div>
       </section>

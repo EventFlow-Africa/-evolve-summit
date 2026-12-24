@@ -36,6 +36,7 @@ export default function Button({
   sparkle = true,
   disabled,
   download,
+  external,
 }: {
   href: string;
   children: ReactNode;
@@ -46,6 +47,7 @@ export default function Button({
   sparkle?: boolean;
   disabled?: boolean;
   download?: boolean;
+  external?: boolean;
 }) {
   const [bursts, setBursts] = useState<number[]>([]);
   const pad = size === "sm" ? "px-4 py-2.5 text-[11px]" : size === "lg" ? "px-9 py-5 text-sm" : "px-6 py-3.5 text-xs";
@@ -62,6 +64,8 @@ export default function Button({
       <Link
         href={href}
         download={download}
+        target={external ? "_blank" : undefined}
+        rel={external ? "noopener noreferrer" : undefined}
         data-cursor="button"
         onPointerEnter={burst}
         aria-disabled={disabled}

@@ -80,7 +80,7 @@ export const SPONSORSHIP_DECK_URL = "";
   PASS_PARAM: the selected pass is added to the link as ?pass=Executive+Pass.
   Set it to "" if you don't want anything added to the link.
 */
-export const WAITLIST_FORM_URL = "https://forms.eventflowafrica.com/f/join-our-team-a9976";
+export const WAITLIST_FORM_URL = "https://forms.eventflowafrica.com/f/join-our-team-a9976c";
 export const WAITLIST_FORM_PASS_PARAM = "pass";
 
 export const PARTNER_AREAS = [
@@ -93,36 +93,20 @@ export const PARTNER_AREAS = [
 
 export const FAQ = [
   {
-    q: "What is EVOLVE Business Summit?",
-    a: "EVOLVE Business Summit (EBS) is a business and personal development gathering organized by Blue Horizon Organization. It brings together experienced business professionals, entrepreneurs and industry experts for a day of practical learning, meaningful conversations, networking and business development."
-  },
-  {
-    q: "Who should attend EBS?",
-    a: "Aspiring entrepreneurs, business owners, young professionals, ambitious young people, emerging leaders, and anyone exploring a career or business path."
-  },
-  {
-    q: "When and where will the summit take place?",
-    a: "The summit is planned for March 2027, starting at 9:00 AM, in Nigeria. The exact date and venue will be announced here.",
-  },
-  {
-    q: "What is included in each ticket category?",
-    a: "Details will be confirmed by the organizers and announced here.",
-  },
-  {
     q: "Can I attend if I don't currently own a business?",
-    a: "Yes. EBS is designed for people at different stages, including those who are just starting out or exploring new possibilities."
+    a: "Absolutely. EBS is for aspiring entrepreneurs, professionals, young people and anyone ready to grow and become more — you don't need a business to benefit from the conversations.",
   },
   {
     q: "Will there be practical training sessions?",
-    a: "Yes. The Evolve Masterclass features practical training sessions on Business Structures & Systems, Sales & Marketing, and Leveraging Artificial Intelligence."
+    a: "Yes. Expect more than inspiration — expect practical knowledge on mental models, strategic planning, building sustainable systems, leveraging AI, funding and opportunity recognition.",
   },
   {
     q: "Will the event feature networking opportunities?",
-    a: "Yes. The summit includes business networking and opportunities to connect with speakers, entrepreneurs, professionals and other builders.",
+    a: "Yes. Beyond the sessions, EBS creates opportunities to connect with entrepreneurs and professionals, build meaningful business relationships and discover potential collaborations.",
   },
   {
     q: "How can I become a sponsor?",
-    a: "Visit the Sponsorship page to see the partnership areas and send an enquiry. The organizers will follow up with you.",
+    a: "We welcome partnerships from organizations interested in entrepreneurship, business development, education, innovation and leadership. Visit the sponsorship page and download the sponsorship deck.",
   },
   {
     q: "When can I buy a ticket?",
@@ -133,3 +117,11 @@ export const FAQ = [
     a: "Contact details will be shared here soon. Follow EVOLVE Business Summit and keep your eyes on this page for updates.",
   },
 ];
+
+/*
+  WHATSAPP — "Discuss with the team" button on the sponsorship page.
+  NUMBER: international format, digits only (Nigeria: 234 + number without the first 0).
+  MESSAGE: the text that appears ready-typed when the chat opens.
+*/
+export const WHATSAPP_NUMBER = "2349133890908";
+export const WHATSAPP_MESSAGE = "Hi, I would like to enquire about sponsorship opportunities for EVOLVE Business Summit (EBS) 2027.";
