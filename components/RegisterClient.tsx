@@ -4,7 +4,7 @@ import { useSearchParams } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Check, Loader2 } from "lucide-react";
 import { useState } from "react";
-import { PASSES, WAITLIST_FORM_PASS_PARAM, WAITLIST_FORM_URL } from "@/lib/data";
+import { PASSES, SHOW_PASS_SELECTION, WAITLIST_FORM_PASS_PARAM, WAITLIST_FORM_URL } from "@/lib/data";
 import SplitText from "./SplitText";
 import ParticleField from "./ParticleField";
 import { SHAPES } from "./Shapes";
@@ -65,6 +65,31 @@ export default function RegisterClient() {
         </div>
       </section>
 
+      {!SHOW_PASS_SELECTION && (
+        <section className="relative bg-mist px-5 py-16 md:px-10 md:py-24">
+          <motion.div
+            initial={{ opacity: 0, y: 60 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ type: "spring", damping: 20, stiffness: 80, delay: 0.4 }}
+            className="mx-auto max-w-3xl overflow-hidden rounded-[10px] bg-navy-900 p-6 text-white shadow-[0_30px_80px_-30px_rgba(11,16,80,0.7)] md:p-10"
+          >
+            <h2 className="text-2xl font-extrabold md:text-3xl">Join the waitlist</h2>
+            <p className="mt-3 text-white/75">Ticket sales are not open yet. Fill in the form and you&apos;ll be among the first to hear when they open.</p>
+            <div className="my-6 h-px bg-white/15" />
+            <EmbeddedForm url={WAITLIST_FORM_URL} title="Join the EVOLVE Business Summit waitlist" />
+            <p className="mt-6 text-xs leading-relaxed text-white/55">
+              Joining the waitlist doesn&apos;t reserve a ticket and doesn&apos;t require any payment. We&apos;ll only use your details to tell you when ticket sales open.
+            </p>
+          </motion.div>
+          <div className="mx-auto mt-8 max-w-3xl">
+            <Link href="/" className="text-lg font-bold text-violet underline decoration-magenta decoration-2 underline-offset-4 transition-colors hover:text-magenta">
+              Back to home
+            </Link>
+          </div>
+        </section>
+      )}
+
+      {SHOW_PASS_SELECTION && (
       <section className="relative bg-mist px-5 py-20 md:px-10 md:py-28">
         <div className="mx-auto grid max-w-[1300px] items-start gap-10 lg:grid-cols-[1.15fr_0.85fr]">
           {/* 1. choose pass */}
@@ -125,7 +150,7 @@ export default function RegisterClient() {
 
               <div className="relative">
                 {pass ? (
-                  <motion.div key={`summary-${pass.id}`} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="mb-6">
+                  <motion.div key={pass.id} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="mb-6">
                     <p className="text-[11px] font-bold tracking-[0.25em] text-sky uppercase">Selected pass</p>
                     <p className="mt-1 text-xl font-extrabold">{pass.name}</p>
                   </motion.div>
@@ -138,7 +163,7 @@ export default function RegisterClient() {
                   <p className="mt-1.5 text-white/75">Join the waitlist and you&apos;ll be among the first to hear when they open.</p>
                 </div>
 
-                {pass && <EmbeddedForm key={`form-${pass.id}`} url={formUrl(pass.name)} title={`Join the waitlist for the ${pass.name}`} />}
+                {pass && <EmbeddedForm key={pass.id} url={formUrl(pass.name)} title={`Join the waitlist for the ${pass.name}`} />}
 
                 <p className="mt-6 text-xs leading-relaxed text-white/55">
                   Joining the waitlist doesn&apos;t reserve a ticket and doesn&apos;t require any payment. We&apos;ll only use your details to tell you when ticket sales open.
@@ -151,6 +176,7 @@ export default function RegisterClient() {
           </div>
         </div>
       </section>
+      )}
     </>
   );
 }

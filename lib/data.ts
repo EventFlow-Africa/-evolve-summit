@@ -125,3 +125,11 @@ export const FAQ = [
 */
 export const WHATSAPP_NUMBER = "2349133890908";
 export const WHATSAPP_MESSAGE = "Hi, I would like to enquire about sponsorship opportunities for EVOLVE Business Summit (EBS) 2027.";
+
+/*
+  REGISTER PAGE LAYOUT
+  false = the page shows ONLY the waitlist form (use this until tickets are on sale).
+  true  = shows "1. Choose your pass" + "2. Review and continue" (the pass cards come back).
+  The pass cards are not deleted, just switched off — change false to true when tickets open.
+*/
+export const SHOW_PASS_SELECTION = false;
