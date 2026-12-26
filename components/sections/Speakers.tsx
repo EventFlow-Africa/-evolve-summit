@@ -28,8 +28,8 @@ function SpeakerCard({ label, Shape, big, i, img, glow }: { label: string; Shape
             <img
               src={img}
               alt=""
-              className="absolute inset-x-0 bottom-0 h-[88%] w-full object-cover object-top"
-              style={{ WebkitMaskImage: "linear-gradient(to bottom,#000 55%,transparent 98%)", maskImage: "linear-gradient(to bottom,#000 55%,transparent 98%)" }}
+              className="absolute inset-0 h-full w-full object-cover object-[50%_64%]"
+              style={{ WebkitMaskImage: "linear-gradient(to bottom,#000 62%,transparent 100%)", maskImage: "linear-gradient(to bottom,#000 62%,transparent 100%)" }}
             />
           </>
         )}
